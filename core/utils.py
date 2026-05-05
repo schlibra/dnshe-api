@@ -1,4 +1,6 @@
+import sys
 from datetime import datetime, timezone, timedelta
+from typing import Any
 
 import jwt
 
@@ -30,3 +32,9 @@ def make_header(token):
         'X-API-Key': payload.get('api_key', ''),
         'X-API-Secret': payload.get('api_secret', '')
     }
+
+def args_get(index):
+    if len(sys.argv) >= index + 1:
+        return sys.argv[index]
+    else:
+        return None
